@@ -82,12 +82,10 @@ with st.sidebar:
 
                 else:
 
-                    st.error(
-                        response.json().get(
-                            "detail",
-                            "Upload failed."
-                        )
-                    )
+                    
+                    st.error(f"Upload failed: {response.status_code}")
+                    st.code(response.text)
+
 
             except requests.exceptions.RequestException:
 
