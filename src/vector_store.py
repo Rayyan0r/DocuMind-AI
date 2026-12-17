@@ -1,6 +1,8 @@
 import faiss
 import numpy as np
 
+
+# Create FAISS Vector Store
 def create_vector_store(embeddings):
 
     embeddings = np.array(embeddings).astype("float32")
@@ -11,12 +13,14 @@ def create_vector_store(embeddings):
 
     index.add(embeddings)
 
-    return index 
+    return index
 
-def search_vector_store(index, query_embeddings, k=3):
 
-    query_embedding = np.array(query_embeddings).astype("float32")
+# Search Similar Embeddings
+def search_vector_store(index, query_embedding, k=3):
 
-    distance, indices = index.search(query_embeddings, k)
+    query_embedding = np.array(query_embedding).astype("float32")
 
-    return distance , indices
+    distances, indices = index.search(query_embedding, k)
+
+    return distances, indices
