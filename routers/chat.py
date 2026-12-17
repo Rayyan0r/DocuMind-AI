@@ -3,6 +3,7 @@ from pydantic import BaseModel, Field, ConfigDict
 
 import os
 import uuid
+import traceback
 
 from src.llm import generate_response
 from src.pdf_loaders import extract_text, extract_pages
@@ -207,16 +208,16 @@ async def upload_document(file: UploadFile = File(...)):
         raise
 
     except Exception as e:
-        print("Upload error:", e)
+        print("UPLOAD PROCESSING FAILED:")
+        traceback.print_exc()
 
         if os.path.exists(file_path):
-            os.remove(file_path)
+           os.remove(file_path)
 
         raise HTTPException(
-            status_code=500,
-            detail="Document processing failed."
+        status_code=500,
+        detail="Document processing failed."
         )
-
 
 # Ask question endpoint
 @router.post("/ask", response_model=AnswerResponse)
