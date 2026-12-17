@@ -1,17 +1,29 @@
-from huggingface_hub import InferenceClient
+from google import genai
 from dotenv import load_dotenv
 import os
 
 load_dotenv()
 
-HF_TOKEN = os.getenv("HF_TOKEN")
+api_key = os.getenv("GEMINI_API_KEY")
 
-client = InferenceClient(
-    model="sentence-transformers/all-MiniLM-L6-v2",
-    token=HF_TOKEN
-)
+client = genai.Client(api_key=api_key)
 
 
 def generate_embeddings(chunks):
-    embeddings = client.feature_extraction(chunks)
+    embeddings = []
+
+    batch_size = 100
+
+    for i in range(0, len(chunks), batch_size):
+
+        batch = chunks[i:i + batch_size]
+
+        result = client.models.embed_content(
+            model="gemini-embedding-001",
+            contents=batch
+        )
+
+        for embedding in result.embeddings:
+            embeddings.append(embedding.values)
+
     return embeddings

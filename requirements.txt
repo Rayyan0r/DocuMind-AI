@@ -8,4 +8,4 @@ uvicorn
 streamlit
 python-dotenv
 groq
-huggingface_hub
+google-genai
