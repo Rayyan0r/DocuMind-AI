@@ -1,83 +1,129 @@
-# 📚 DocuMind AI
-### AI-Powered PDF Question Answering System Using RAG
+# DocuMind AI 📄🤖
+### AI-Powered PDF Question Answering System Using Retrieval-Augmented Generation (RAG)
 
-DocuMind AI is an AI-powered PDF chatbot that allows users to upload PDF documents and ask questions about their content using natural language.
+DocuMind AI is an AI-powered PDF chatbot that allows users to upload PDF documents and ask questions about their contents using natural language.
 
-It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from documents and generate accurate, context-based answers using a Large Language Model (LLM).
+It uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant information from uploaded documents and generate context-aware answers with source page references.
 
-## 🚀 Features
+Instead of manually searching through lengthy PDF files, users can simply ask questions and receive relevant answers.
 
-- **PDF Upload:** Upload PDF documents through an interactive interface.
+---
+
+## 🚀 Live Application
+
+**Backend API:**  
+https://documind-ai-zc06.onrender.com/
+
+**API Documentation:**  
+https://documind-ai-zc06.onrender.com/docs
+
+The frontend is built with Streamlit and communicates with the deployed FastAPI backend.
+
+---
+
+## ✨ Key Features
+
+- **PDF Upload:** Upload PDF documents through the application.
+- **Multiple Document Support:** Upload and work with multiple documents.
 - **Text Extraction:** Extract text from PDF documents using PyPDF.
-- **Text Chunking:** Divide extracted text into smaller chunks for efficient processing.
-- **Semantic Search:** Find relevant information using vector embeddings.
+- **Intelligent Text Chunking:** Divide extracted text into smaller, manageable chunks.
+- **Text Embeddings:** Generate semantic embeddings using Google's Gemini Embedding API.
 - **Vector Database:** Store and search document embeddings using FAISS.
-- **AI-Powered Answers:** Generate answers using the Groq API.
-- **Source Citations:** Display PDF filenames and page numbers used to answer questions.
-- **FastAPI Backend:** Handle document uploads and question-answering requests.
-- **Streamlit Frontend:** Provide a simple and interactive chatbot interface.
-- **Persistent Document Recovery:** Rebuild document indexes from previously uploaded PDFs when the backend restarts.
+- **AI-Powered Question Answering:** Generate answers using the Groq API and an LLM.
+- **Semantic Search:** Retrieve document sections relevant to the user's question.
+- **Source Citations:** Display relevant source page references with generated answers.
+- **Context-Aware Responses:** Generate answers using retrieved document information.
+- **Fallback Responses:** Indicate when the requested information cannot be found in the document.
+- **Interactive Interface:** Chat with uploaded documents through a Streamlit frontend.
 
-## 🛠️ Technologies Used
+---
 
-| Technology | Purpose |
+## 🛠️ Technology Stack
+
+| Category | Technology |
 |---|---|
-| Python | Core programming language |
-| Streamlit | Frontend interface |
-| FastAPI | Backend API |
-| PyPDF | PDF text extraction |
-| LangChain Text Splitters | Text chunking |
-| Sentence Transformers | Text embeddings |
-| all-MiniLM-L6-v2 | Embedding model |
-| FAISS | Vector database and similarity search |
-| Groq API | Large Language Model inference |
-| Pydantic | Data validation |
-| Uvicorn | ASGI server |
+| Programming Language | Python |
+| Frontend | Streamlit |
+| Backend | FastAPI |
+| PDF Processing | PyPDF |
+| Text Splitting | LangChain Text Splitters |
+| Embedding Model | Gemini Embedding API (`gemini-embedding-001`) |
+| Vector Database | FAISS |
+| LLM Integration | Groq API |
+| LLM Model | `openai/gpt-oss-120b` |
+| Numerical Processing | NumPy |
+| API Communication | REST API |
+| Testing | Pytest |
+| Version Control | Git & GitHub |
+| Backend Deployment | Render |
+| Frontend Deployment | Streamlit Community Cloud |
 
-## 🏗️ Project Architecture
+---
 
-The project follows a Retrieval-Augmented Generation (RAG) architecture.
+## 🧠 How It Works
+
+DocuMind AI follows a Retrieval-Augmented Generation (RAG) architecture.
+
+### Document Processing Workflow
+
+1. The user uploads a PDF document.
+2. PyPDF extracts text from the document.
+3. The extracted text is divided into smaller chunks using LangChain's Recursive Character Text Splitter.
+4. Gemini generates numerical embeddings for the text chunks.
+5. FAISS stores the embeddings in a vector index.
+
+### Question Answering Workflow
+
+1. The user enters a question through the Streamlit interface.
+2. The question is converted into an embedding using Gemini.
+3. FAISS searches for the most relevant document chunks.
+4. The retrieved chunks are passed as context to the Groq LLM.
+5. The LLM generates an answer based on the retrieved context.
+6. The application displays the answer along with relevant source page references.
+
+### RAG Architecture
 
 ```text
-             PDF DOCUMENT
-                   |
-                   v
-             PDF Extraction
-                   |
-                   v
-              Text Chunking
-                   |
-                   v
-             Text Embeddings
-                   |
-                   v
-             FAISS Vector DB
-                   |
-                   v
-              User Question
-                   |
-                   v
-          Question Embedding
-                   |
-                   v
-          Similarity Search
-                   |
-                   v
-          Relevant Text Chunks
-                   |
-                   v
-           Context + Question
-                   |
-                   v
-              Groq LLM
-                   |
-                   v
-             AI Generated
-                 Answer
-                   |
-                   v
-             Source Citations
+             USER
+               |
+               v
+       Upload PDF Document
+               |
+               v
+        PDF Text Extraction
+               |
+               v
+          Text Chunking
+               |
+               v
+       Gemini Embeddings
+               |
+               v
+        FAISS Vector Store
+               |
+               |
+         USER QUESTION
+               |
+               v
+       Question Embedding
+               |
+               v
+       FAISS Similarity Search
+               |
+               v
+       Retrieve Relevant Chunks
+               |
+               v
+          Groq LLM
+               |
+               v
+       Context-Based Answer
+               |
+               v
+       Answer + Source Pages
 ```
+
+---
 
 ## 📁 Project Structure
 
@@ -88,16 +134,19 @@ DOCUMIND.AI/
 │   └── sample.pdf
 │
 ├── uploads/
+│   └── .gitkeep
+│
+├── routers/
+│   ├── __init__.py
+│   └── chat.py
 │
 ├── src/
+│   ├── __init__.py
 │   ├── pdf_loader.py
 │   ├── text_splitter.py
 │   ├── embeddings.py
 │   ├── vector_store.py
 │   └── llm.py
-│
-├── routers/
-│   └── chat.py
 │
 ├── tests/
 │   └── test_api.py
@@ -106,12 +155,35 @@ DOCUMIND.AI/
 ├── app.py
 ├── main.py
 ├── requirements.txt
-├── .env
+├── README.md
 ├── .gitignore
-└── README.md
+└── .env
 ```
 
+### Folder and File Description
+
+| File / Folder | Description |
+|---|---|
+| `data/` | Contains sample PDF documents. |
+| `uploads/` | Stores uploaded PDF documents. |
+| `routers/` | Contains FastAPI chat and document upload routes. |
+| `src/pdf_loader.py` | Extracts text and page information from PDFs. |
+| `src/text_splitter.py` | Splits extracted text into smaller chunks. |
+| `src/embeddings.py` | Generates embeddings using Gemini. |
+| `src/vector_store.py` | Creates and searches the FAISS vector index. |
+| `src/llm.py` | Handles LLM integration and answer generation. |
+| `api.py` | Initializes the FastAPI backend. |
+| `app.py` | Contains the Streamlit frontend. |
+| `main.py` | Provides a script for testing the RAG pipeline. |
+| `tests/` | Contains API tests. |
+| `requirements.txt` | Lists project dependencies. |
+| `.env` | Stores API keys and environment variables. |
+
+---
+
 ## ⚙️ Installation and Setup
+
+Follow these steps to run DocuMind AI locally.
 
 ### 1. Clone the Repository
 
@@ -119,7 +191,7 @@ DOCUMIND.AI/
 git clone https://github.com/Rayyan0r/DocuMind-AI.git
 ```
 
-### 2. Navigate to the Project
+### 2. Navigate to the Project Directory
 
 ```bash
 cd DocuMind-AI
@@ -131,113 +203,167 @@ cd DocuMind-AI
 python -m venv venv
 ```
 
-### 4. Activate Virtual Environment
+Activate the environment.
 
-Windows:
+**Windows PowerShell:**
 
 ```powershell
-venv\Scripts\activate
+.\venv\Scripts\Activate.ps1
 ```
 
-### 5. Install Dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Configure Environment Variables
+### 5. Configure Environment Variables
 
 Create a `.env` file in the project root directory.
 
-Add your Groq API key:
+Add your API keys:
 
 ```env
+GEMINI_API_KEY=your_gemini_api_key
 GROQ_API_KEY=your_groq_api_key
 ```
 
-Replace `your_groq_api_key` with your actual API key.
+Replace the placeholder values with your own API keys.
 
-**Important:** Never share or upload your API key to GitHub.
+**Important:** Never upload your `.env` file or expose your API keys on GitHub.
 
-## ▶️ Run the Application
+### 6. Run the FastAPI Backend
 
-DocuMind AI requires two terminals to run the backend and frontend.
-
-### Terminal 1: Start FastAPI Backend
+Open the first terminal and execute:
 
 ```bash
 uvicorn api:app --reload
 ```
 
-Backend URL:
+The backend will run at:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-API Documentation:
+API documentation:
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-### Terminal 2: Start Streamlit Frontend
+### 7. Run the Streamlit Frontend
+
+Open a second terminal, activate the virtual environment and execute:
 
 ```bash
 streamlit run app.py
 ```
 
-Frontend URL:
+The Streamlit application will open in your browser.
 
-```text
-http://localhost:8501
+You can now upload PDF documents and start asking questions.
+
+---
+
+## 🔌 API Endpoints
+
+The FastAPI backend provides the following endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Welcome endpoint |
+| GET | `/about` | About endpoint |
+| GET | `/contact` | Contact endpoint |
+| POST | `/chat/documents/upload` | Upload and process a PDF document |
+| POST | `/chat/ask` | Ask questions about an uploaded document |
+
+### Document Upload
+
+The upload endpoint accepts a PDF document and processes it through the document ingestion pipeline.
+
+It returns information including:
+
+- Document ID
+- Filename
+- Total pages
+- Total chunks
+
+### Ask Questions
+
+The question-answering endpoint accepts a question and its associated document ID.
+
+It returns:
+
+- AI-generated answer
+- Relevant source page references
+
+---
+
+## 🧪 Testing
+
+The project uses Pytest for API testing.
+
+Run the following command from the project root:
+
+```bash
+pytest
 ```
 
-## 💬 How to Use
+---
 
-1. Open DocuMind AI in your browser.
-2. Upload a PDF document.
-3. Wait for document processing to finish.
-4. Enter a question related to your PDF.
-5. Receive an AI-generated answer.
-6. View the source filename and page numbers.
+## ☁️ Deployment
 
-## 🧠 What I Learned
+DocuMind AI uses separate services for its frontend and backend.
 
-Through this project, I gained practical experience in:
+| Component | Platform |
+|---|---|
+| Frontend | Streamlit Community Cloud |
+| Backend API | Render |
+| Source Code | GitHub |
 
-- Building an end-to-end AI application.
-- Understanding Retrieval-Augmented Generation (RAG).
-- PDF text extraction and preprocessing.
-- Text chunking and overlapping.
-- Generating semantic embeddings.
-- Vector similarity search using FAISS.
-- Integrating Large Language Models through APIs.
-- Prompt engineering and reducing hallucinations.
-- Building REST APIs using FastAPI.
-- Developing interactive applications using Streamlit.
-- Managing environment variables and API keys.
-- Testing APIs using Pytest.
+The Streamlit frontend communicates with the FastAPI backend through HTTP requests.
+
+---
+
+## ⚠️ Current Limitations
+
+- Gemini embedding API usage is subject to API rate limits and quotas.
+- Processing large PDF documents may require considerable time and API quota.
+- Render's free-tier filesystem is ephemeral, so uploaded files may not survive service restarts or redeployments.
+- The current version does not include user authentication or access control.
+- Large-scale document processing and production-level storage have not yet been implemented.
+
+---
 
 ## 🔮 Future Improvements
 
-- Multiple document selection and management.
-- Conversation history.
-- Advanced retrieval techniques.
-- Hybrid search and reranking.
-- User authentication.
-- Improved document security.
-- Cloud deployment.
+Some planned improvements include:
 
-## 👨‍💻 Developer
+- Integrating local embedding models using FastEmbed.
+- Improving processing speed for large PDF documents.
+- Implementing persistent cloud storage.
+- Adding user authentication and document access control.
+- Improving error handling and API testing.
+- Optimizing retrieval accuracy.
+- Adding document management features.
+
+---
+
+## 👨‍💻 Author
 
 **Rayyan Khan**
 
 B.Tech in Computer Science  
 Specialization: Data Science and Artificial Intelligence
 
-GitHub: https://github.com/Rayyan0r
+GitHub: [Rayyan0r](https://github.com/Rayyan0r)
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the repository!
+## 📌 Project Summary
+
+DocuMind AI demonstrates the practical implementation of Retrieval-Augmented Generation (RAG) by combining document processing, semantic embeddings, vector search and Large Language Models.
+
+The project provides an interactive way to retrieve information from PDF documents and generate context-aware answers with source page references.
+
