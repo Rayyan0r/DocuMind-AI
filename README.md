@@ -36,6 +36,17 @@ The frontend is built with Streamlit and communicates with the deployed FastAPI 
 - **Fallback Responses:** Indicate when the requested information cannot be found in the document.
 - **Interactive Interface:** Chat with uploaded documents through a Streamlit frontend.
 
+## 📸 Application Screenshots
+
+### Application Interface
+![DocuMind AI Application](screenshots/Application%20Interface.png)
+
+### PDF Document Upload
+![PDF Upload](screenshots/PDF%20Document%20Upload.png)
+
+### AI-Powered Question Answering
+![AI Question Answering](screenshots/AI-Powered%20Question%20Answering.png)
+
 ---
 
 ## 🛠️ Technology Stack
